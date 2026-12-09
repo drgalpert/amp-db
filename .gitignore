@@ -7,6 +7,10 @@ app/src/main/resources/config/db.properties
 .env
 etl/.env
 
+# Local database backups (may contain account data)
+database/backup_peptidos_db.sql
+database/*backup*.sql
+
 # Python
 etl/__pycache__/
 etl/*.pyc
