@@ -1,3 +1,6 @@
+-- SECURITY: Replace every 'CHANGE_ME' below with a strong, unique local
+-- password before running this script. Never commit real passwords.
+
 -- Para búsquedas de similitud de cadenas (opcional, pero útil)
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
@@ -258,14 +261,14 @@ COMMENT ON TABLE USUARIO_APP IS 'Cuentas individuales de la aplicación Java; ro
 -- (no tiene acceso a las tablas de negocio). Lo usa la app antes de saber
 -- qué rol de negocio (administrador/curador/consultor) le corresponde
 -- al usuario que se está autenticando.
-CREATE ROLE app_login WITH LOGIN PASSWORD '12345678';
+CREATE ROLE app_login WITH LOGIN PASSWORD 'CHANGE_ME';
 GRANT USAGE ON SCHEMA public TO app_login;
 GRANT SELECT ON USUARIO_APP TO app_login;
 
 -- Crear roles
-CREATE ROLE administrador WITH LOGIN PASSWORD '12345678' SUPERUSER CREATEDB CREATEROLE;
-CREATE ROLE curador WITH LOGIN PASSWORD '12345678';
-CREATE ROLE consultor WITH LOGIN PASSWORD '12345678';
+CREATE ROLE administrador WITH LOGIN PASSWORD 'CHANGE_ME' SUPERUSER CREATEDB CREATEROLE;
+CREATE ROLE curador WITH LOGIN PASSWORD 'CHANGE_ME';
+CREATE ROLE consultor WITH LOGIN PASSWORD 'CHANGE_ME';
 
 -- Asignar privilegios al curador
 GRANT USAGE ON SCHEMA public TO curador;
