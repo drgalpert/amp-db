@@ -1,0 +1,24 @@
+# Copy this file to db.properties and fill in your local passwords.
+# Never commit the real db.properties.
+# db.properties — Configuración de conexión a PostgreSQL
+# Modifica estos valores según tu instalación local.
+db.host=localhost
+db.port=5432
+db.name=peptidos_db
+
+# Rol técnico de login: solo para autenticación inicial (sin privilegios de negocio)
+db.role.app_login.user=app_login
+db.role.app_login.password=CHANGE_ME
+
+# Roles de negocio
+# Administrador — acceso total
+db.role.administrador.user=administrador
+db.role.administrador.password=CHANGE_ME
+
+# Curador — INSERT / UPDATE
+db.role.curador.user=curador
+db.role.curador.password=CHANGE_ME
+
+# Consultor — solo SELECT
+db.role.consultor.user=consultor
+db.role.consultor.password=CHANGE_ME
