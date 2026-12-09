@@ -296,6 +296,6 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON SEQUENCES TO consultor
 GRANT SELECT ON vista_peptido_completo, vista_actividad_peptido TO consultor;
 
 -- USUARIO_APP contiene password_hash: se revoca el acceso otorgado por las políticas
--- generales anteriores; solo el administrador (superusuario) puede gestionarla.
+-- generales anteriores; el administrador la gestiona con permisos explícitos, sin ser superusuario.
 REVOKE ALL ON USUARIO_APP FROM curador;
 REVOKE ALL ON USUARIO_APP FROM consultor;
