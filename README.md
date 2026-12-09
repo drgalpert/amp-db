@@ -67,7 +67,7 @@ See [Design decisions](docs/design-decisions.md) for the reasoning behind the da
 
 ```text
 app/        JavaFX desktop application (Maven)
-database/   PostgreSQL schema and database backup
+database/   PostgreSQL schema and role definitions
 etl/        Python extraction, transformation and loading scripts
 docs/       Screenshots and additional documentation
 ```
@@ -81,12 +81,14 @@ docs/       Screenshots and additional documentation
 
 ## Local setup
 
-1. Create a local PostgreSQL database and the application roles, using passwords chosen for your own environment.
-2. Restore the supplied database backup, or create the schema and populate it with the ETL scripts.
+1. Create a local PostgreSQL database, replace every `CHANGE_ME` in `database/create_peptidos_db.sql` with strong, unique local passwords, and run that schema and role script.
+2. Rebuild the dataset with the ETL scripts from DRAMP and UniProt.
 3. Copy `app/src/main/resources/config/db.properties.example` to `app/src/main/resources/config/db.properties` and replace every `CHANGE_ME` with your local role passwords. The real `db.properties` is git-ignored; never commit it.
 4. If you rebuild the dataset, set the `AMP_DB_PASSWORD` environment variable to the curator role password before running the ETL (`etl/config.py` reads it from the environment; no password is stored in code), download the required DRAMP source files into the local ETL data directory and run the ingestion and enrichment scripts in the documented order.
 5. Build and launch the JavaFX application with Maven.
 
+> No database dump is included in this repository. Create application users locally with strong, unique passwords and never commit database backups containing account data.
+>
 > Demo accounts, if provided for evaluation, should be created locally with temporary passwords and removed before any real deployment.
 
 ## Data sources
