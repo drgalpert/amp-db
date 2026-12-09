@@ -26,6 +26,15 @@ This project integrates those sources into a single relational model and provide
 - Nine-tab peptide detail form with deferred saving of related information.
 - Search, role-aware editing, logical deactivation and Excel export, including export for read-only users.
 
+## Skills demonstrated
+
+- Relational database design and normalisation
+- Data integration and ETL with Python
+- PostgreSQL roles, privileges, views and triggers
+- Layered desktop application design with JavaFX, JDBC, DAO and service layers
+- Scientific data modelling for bioinformatics
+- Role-aware user interface design and Excel export
+
 ## Screenshots
 
 ### Peptide detail and target organisms
@@ -38,25 +47,12 @@ This project integrates those sources into a single relational model and provide
 
 ## Architecture
 
-```text
-DRAMP / UniProt
-      │
-      ▼
-Python ETL pipelines
-      │
-      ▼
-PostgreSQL
-  ├─ 20 tables and 2 views
-  ├─ validation and maintenance triggers
-  └─ administrator / curator / viewer roles
-      │
-      ▼
-JavaFX desktop application
-  ├─ model
-  ├─ DAO (JDBC)
-  ├─ service and validation
-  ├─ security/session handling
-  └─ FXML controllers
+```mermaid
+flowchart TD
+    DRAMP["DRAMP"] --> ETL["Python ETL pipelines"]
+    UniProt["UniProt"] --> ETL
+    ETL --> PG["PostgreSQL<br/>20 tables and 2 views<br/>validation and maintenance triggers<br/>administrator / curator / viewer roles"]
+    PG --> App["JavaFX desktop application<br/>model · DAO (JDBC) · service<br/>security · FXML controllers"]
 ```
 
 The interface may disable actions that a role cannot perform, but that is only a usability aid. PostgreSQL privileges are the actual security boundary: a viewer connection cannot write to protected tables even outside the application.
@@ -96,6 +92,9 @@ docs/       Screenshots and additional documentation
 - **DRAMP** — Data Repository of Antimicrobial Peptides.
 - **UniProt** — Universal Protein Knowledgebase.
 - Additional enrichment may reference structural and publication records linked from the source data.
+
+- Shi, G. et al. (2022). DRAMP 3.0: an enhanced comprehensive data repository of antimicrobial peptides. *Nucleic Acids Research*, 50(D1), D488–D496. https://doi.org/10.1093/nar/gkab651
+- The UniProt Consortium (2023). UniProt: the Universal Protein Knowledgebase in 2023. *Nucleic Acids Research*, 51(D1), D523–D531. https://doi.org/10.1093/nar/gkac1052
 
 Please cite the original data sources when reusing the integrated dataset.
 
