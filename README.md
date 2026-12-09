@@ -1,107 +1,103 @@
 # Antimicrobial Peptide Manager
 
-A relational database management system for antimicrobial peptides: a PostgreSQL schema, ETL processes that integrate data from external sources (DRAMP, UniProt), and a JavaFX desktop application with role-based access control.
+A desktop information system for integrating, querying, curating and exporting antimicrobial peptide (AMP) data from specialised scientific sources.
+
+**Sole developer:** Dora Leonor Rodríguez Galpert  
+**Context:** Second-year research and work-placement project, BSc in Computer Science, Universidad Central “Marta Abreu” de Las Villas (UCLV), Cuba  
+**Dataset:** 10,940 antimicrobial peptide records loaded into PostgreSQL  
+**Stack:** Java · JavaFX · JDBC · PostgreSQL · Python · Maven · Apache POI
+
+<!-- Add a screenshot of the main window here. Suggested path: docs/images/main-window.png -->
+<!-- ![Main window](docs/images/main-window.png) -->
+
+## Why this project?
+
+Antimicrobial peptide information is distributed across specialised repositories such as DRAMP and general protein knowledge bases such as UniProt. Their identifiers, formats and levels of curation differ, which makes unified querying and controlled editing difficult.
+
+This project integrates those sources into a single relational model and provides a desktop application in which editing permissions are enforced by PostgreSQL itself, not only by the user interface.
+
+## Highlights
+
+- **10,940 AMP records** integrated and loaded into a PostgreSQL database.
+- Relational schema with **20 tables and 2 views** covering peptide structure, clinical stability, post-translational modifications, biological activity, target organisms, publications and data sources.
+- Python ETL pipelines for extracting, transforming and loading data from **DRAMP and UniProt**, including enrichment from related scientific sources.
+- **Role-based access control enforced at the database-engine level** for administrator, curator and viewer roles.
+- Database triggers that validate amino-acid sequences, calculate sequence length and maintain update timestamps.
+- Layered JavaFX application organised into model, DAO, service, security and controller packages.
+- Nine-tab peptide detail form with deferred saving of related information.
+- Search, role-aware editing, logical deactivation and Excel export, including export for read-only users.
+
+## Architecture
+
+```text
+DRAMP / UniProt
+      │
+      ▼
+Python ETL pipelines
+      │
+      ▼
+PostgreSQL
+  ├─ 20 tables and 2 views
+  ├─ validation and maintenance triggers
+  └─ administrator / curator / viewer roles
+      │
+      ▼
+JavaFX desktop application
+  ├─ model
+  ├─ DAO (JDBC)
+  ├─ service and validation
+  ├─ security/session handling
+  └─ FXML controllers
+```
+
+The interface may disable actions that a role cannot perform, but that is only a usability aid. PostgreSQL privileges are the actual security boundary: a viewer connection cannot write to protected tables even outside the application.
 
 ## Repository structure
 
 ```text
-├── database/            Database schema and backup
-│   ├── create_peptidos_db.sql
-│   └── backup_peptidos_db.sql
-├── etl/                 Extract, transform and load scripts
-│   ├── fetcher_uniprot.py
-│   ├── ingest_dramp.py
-│   ├── enrich_pdb.py
-│   ├── enrich_pubmed.py
-│   ├── enrich_peso_molecular.py
-│   ├── calculate_properties.py
-│   ├── db_utils.py
-│   ├── http_utils.py
-│   ├── config.py
-│   └── requirements.txt
-└── app/                  Desktop application (JavaFX + Maven)
-    ├── pom.xml
-    └── src/
+app/        JavaFX desktop application (Maven)
+database/   PostgreSQL schema and database backup
+etl/        Python extraction, transformation and loading scripts
+docs/       Screenshots and additional documentation
 ```
 
 ## Requirements
 
-- Java 17+
-- Maven 3.8+
-- PostgreSQL 13+
-- Python 3.10+ (only needed to run the scripts in `etl/`)
+- Java 17 or later
+- Maven 3.8 or later
+- PostgreSQL 13 or later
+- Python 3.10 or later, only for running the ETL scripts
 
-## 1. Database
+## Local setup
 
-Create the database and the required roles (as the `postgres` superuser):
+1. Create a local PostgreSQL database and the application roles, using passwords chosen for your own environment.
+2. Restore the supplied database backup, or create the schema and populate it with the ETL scripts.
+3. Copy the example configuration files and fill in your local connection settings. Never commit real credentials.
+4. If you rebuild the dataset, download the required DRAMP source files into the local ETL data directory and run the ingestion and enrichment scripts in the documented order.
+5. Build and launch the JavaFX application with Maven.
 
-```bash
-createdb peptidos_db
+> Demo accounts, if provided for evaluation, should be created locally with temporary passwords and removed before any real deployment.
 
-psql -d peptidos_db -c "CREATE ROLE app_login WITH LOGIN PASSWORD '12345678';"
-psql -d peptidos_db -c "CREATE ROLE administrador WITH LOGIN PASSWORD '12345678' SUPERUSER;"
-psql -d peptidos_db -c "CREATE ROLE curador WITH LOGIN PASSWORD '12345678';"
-psql -d peptidos_db -c "CREATE ROLE consultor WITH LOGIN PASSWORD '12345678';"
-```
+## Data sources
 
-Restore the backup (it already contains the full schema and the data loaded by the ETL scripts):
+- **DRAMP** — Data Repository of Antimicrobial Peptides.
+- **UniProt** — Universal Protein Knowledgebase.
+- Additional enrichment may reference structural and publication records linked from the source data.
 
-```bash
-psql -U postgres -d peptidos_db -f database/backup_peptidos_db.sql
-```
+Please cite the original data sources when reusing the integrated dataset.
 
-> If you'd rather start from scratch instead of the backup, use `database/create_peptidos_db.sql` and then populate the database with the scripts in `etl/`.
+## Current limitations and future work
 
-## 2. ETL scripts (optional — the backup already includes the data)
+- Add an audit table recording which application user made each change.
+- Add automated tests for the ETL transformations, service-layer validation and role permissions.
+- Extend ingestion to additional AMP repositories, such as APD.
+- Add approximate sequence/name search using PostgreSQL trigram indexes.
+- Move all secrets to environment variables or untracked local configuration.
+- Consider a web/API version so curators do not need direct database connections.
 
-> `ingest_dramp.py` expects DRAMP's `.xlsx` files inside `etl/data/` (e.g. `general_amps.xlsx`, `Anticancer_amps.xlsx`, `stability_amps.xlsx`, etc.). That folder is not included in the repository — download them manually from [dramp.cpu-bioinfor.org](http://dramp.cpu-bioinfor.org/) and place them there before running the script.
+## Author
 
-```bash
-cd etl
-pip install -r requirements.txt
-python fetcher_uniprot.py --preset antimicrobial --stats
-python ingest_dramp.py --all
-python enrich_peso_molecular.py
-python enrich_pdb.py
-python enrich_pubmed.py
-python calculate_properties.py
-```
+**Dora Leonor Rodríguez Galpert**  
+Computer Science undergraduate, Universidad Central “Marta Abreu” de Las Villas, Cuba.
 
-Update the connection credentials in `etl/config.py` (`DB_CONFIG`) before running the scripts.
-
-## 3. Desktop application
-
-Set the host, port and per-role passwords in `app/src/main/resources/config/db.properties`, then:
-
-```bash
-cd app
-mvn clean javafx:run
-```
-
-### Test accounts
-
-The application uses its own accounts (the `USUARIO_APP` table), independent from the PostgreSQL roles. These accounts already exist in the backup to test each role:
-
-| Username  | Password  | Role          | Can edit                |
-|-----------|-----------|---------------|-------------------------|
-| admin     | admin123  | administrator | Yes                     |
-| curador   | cura123   | curator       | Yes                     |
-| consultor | consul123 | viewer        | No (read-only + export) |
-
-With the **consultor** (viewer) account you can verify that the New/Edit/Deactivate buttons are disabled, and that the main list view and the Excel export still show the full enriched information (alternative names, target organisms, activities) thanks to the `vista_peptido_completo` and `vista_actividad_peptido` views.
-
-## Architecture
-
-The application is organized in layers:
-
-```text
-model/       POJOs representing the database tables
-dao/         Data access (JDBC + PreparedStatement)
-service/     Business rules and validation before touching the DB
-security/    Active session (user + JDBC connection under their role)
-ui/          MainApp + controllers + FXML (Login, List, Detail)
-```
-
-Edit permissions are enforced by the PostgreSQL engine itself through `GRANT`/`REVOKE` on each role: the UI disabling certain buttons is only a usability improvement — actual security does not depend on the interface.
-
-The peptide detail form organizes related information (structure, clinical stability, modifications, target organisms, activities, publications and sources) into independent tabs, each with its own FXML controller following the same `cargar(peptidoId)` / `guardar(peptidoId)` pattern.
+Designed and implemented end to end as a second-year research and work-placement project.
