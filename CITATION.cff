@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Antimicrobial Peptide Manager"
+abstract: "Desktop information system integrating 10,940 antimicrobial peptide records from DRAMP and UniProt into PostgreSQL, with Python ETL pipelines, database-enforced role-based access control and a layered JavaFX application."
+authors:
+  - family-names: "Rodríguez Galpert"
+    given-names: "Dora Leonor"
+    affiliation: "Universidad Central Marta Abreu de Las Villas"
+repository-code: "https://github.com/drgalpert/amp-db"
+type: software
+version: "1.0.0"
+keywords:
+  - bioinformatics
+  - antimicrobial peptides
+  - PostgreSQL
+  - JavaFX
+  - ETL
+  - role-based access control
