@@ -7,8 +7,7 @@ A desktop information system for integrating, querying, curating and exporting a
 **Dataset:** 10,940 antimicrobial peptide records loaded into PostgreSQL  
 **Stack:** Java · JavaFX · JDBC · PostgreSQL · Python · Maven · Apache POI
 
-<!-- Add a screenshot of the main window here. Suggested path: docs/images/main-window.png -->
-<!-- ![Main window](docs/images/main-window.png) -->
+![Main window](docs/images/main-window.png)
 
 ## Why this project?
 
@@ -26,6 +25,16 @@ This project integrates those sources into a single relational model and provide
 - Layered JavaFX application organised into model, DAO, service, security and controller packages.
 - Nine-tab peptide detail form with deferred saving of related information.
 - Search, role-aware editing, logical deactivation and Excel export, including export for read-only users.
+
+## Screenshots
+
+### Peptide detail and target organisms
+
+![Peptide detail](docs/images/peptide-detail.png)
+
+### Read-only viewer role
+
+![Viewer role](docs/images/viewer-role.png)
 
 ## Architecture
 
