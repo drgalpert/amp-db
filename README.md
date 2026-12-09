@@ -61,6 +61,8 @@ JavaFX desktop application
 
 The interface may disable actions that a role cannot perform, but that is only a usability aid. PostgreSQL privileges are the actual security boundary: a viewer connection cannot write to protected tables even outside the application.
 
+See [Design decisions](docs/design-decisions.md) for the reasoning behind the database, ETL and application architecture.
+
 ## Repository structure
 
 ```text
